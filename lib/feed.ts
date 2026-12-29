@@ -123,8 +123,9 @@ function parseStories(json?: string): Story[] {
 export function feedResponse(feed: Podcast, revalidateSeconds: number): Response {
   return new Response(feed.buildXml(), {
     headers: {
-      'Content-Type': 'application/xml',
-      'Cache-Control': `public, max-age=${revalidateSeconds}, s-maxage=${revalidateSeconds}`,
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': `public, max-age=300, s-maxage=${revalidateSeconds}, stale-while-revalidate=86400`,
+      'Cloudflare-CDN-Cache-Control': `public, max-age=${revalidateSeconds}, stale-while-revalidate=86400, stale-if-error=604800`,
     },
   })
 }
