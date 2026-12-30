@@ -118,6 +118,16 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
             <span itemProp="name">{episode.title}</span>
           </Link>
         </h3>
+        {episode.id === 'handscroll/iron-curtain' && (
+          <div className="my-1 aspect-square w-32 sm:w-40 overflow-hidden rounded-xl border border-border/80 shadow-md">
+            <img
+              src="/covers/iron-curtain.jpg"
+              alt={episode.title}
+              className="size-full object-cover transition-transform duration-300 hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+        )}
         {episode.description && (
           <div
             className={cn(
