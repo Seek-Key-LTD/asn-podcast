@@ -36,9 +36,19 @@ export const podcast: Podcast = {
   ],
   platforms: [
     {
-      id: 'rss',
-      name: 'RSS',
-      link: `${defaultBaseUrl}/rss.xml`,
+      id: 'audio_rss',
+      name: '全景声播客 RSS',
+      link: 'https://asn.git4ta.fun/podcast.xml',
+    },
+    {
+      id: 'video_rss',
+      name: '史诗长卷 RSS',
+      link: 'https://asn.git4ta.fun/video.xml',
+    },
+    {
+      id: 'spotify',
+      name: 'Spotify',
+      link: 'https://open.spotify.com/show/30nJY6Llb1bzjnPbkyp8lG',
     },
   ],
 }

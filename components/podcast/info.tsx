@@ -3,7 +3,7 @@
 import type { RemixiconComponentType } from '@remixicon/react'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import type { PodcastInfo as PodcastInfoData } from '@/types/podcast'
-import { RiAppleFill, RiRssLine, RiYoutubeFill } from '@remixicon/react'
+import { RiAppleFill, RiHeadphoneLine, RiRssLine, RiVideoLine, RiYoutubeFill } from '@remixicon/react'
 import { Image } from '@unpic/react'
 import Link from 'next/link'
 import { useId, useMemo, useState } from 'react'
@@ -33,6 +33,14 @@ const platformIcons: Record<string, PlatformConfig> = {
   rss: {
     icon: RiRssLine,
     colorClass: 'text-orange-500 hover:text-orange-600',
+  },
+  audio_rss: {
+    icon: RiHeadphoneLine,
+    colorClass: 'text-amber-500 hover:text-amber-600',
+  },
+  video_rss: {
+    icon: RiVideoLine,
+    colorClass: 'text-rose-500 hover:text-rose-600',
   },
   xiaoyuzhou: {
     icon: XYZIcon,
@@ -259,7 +267,7 @@ export function PodcastInfo({ podcastInfo }: PodcastInfoProps) {
                 `}
                 >
                   {podcast.platforms.map((platform) => {
-                    const config = platformIcons[platform.id]
+                    const config = platformIcons[platform.id] ?? platformIcons.rss
                     if (!config)
                       return null
                     const Icon = config.icon
