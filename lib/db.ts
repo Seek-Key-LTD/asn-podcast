@@ -33,6 +33,7 @@ export interface EpisodeRow {
   date: string | null
   legacy_slug: string | null
   series_id: string | null
+  series_title?: string | null
   episode_no: string | null
   season: number | null
   episode_major: number | null
@@ -53,7 +54,9 @@ export interface EpisodeRow {
 
 /** 列表投影：去掉几个大字段。注意 blog_content 等在这里**不存在**，误用会编译报错。 */
 export type EpisodeListRow
-  = Omit<EpisodeRow, 'blog_content' | 'podcast_content' | 'stories_json' | 'tags_json'>
+  = Omit<EpisodeRow, 'blog_content' | 'podcast_content' | 'stories_json' | 'tags_json'> & {
+    series_title?: string | null
+  }
 
 export type SitemapRow = Pick<EpisodeRow, 'slug' | 'kind' | 'series_id' | 'updated_at'>
 
@@ -100,7 +103,14 @@ const FULL_COLUMNS = `env, slug, kind, date, legacy_slug, series_id, episode_no,
 
 export async function getEpisodeBySlug(db: D1Database, envName: string, slug: string): Promise<EpisodeRow | null> {
   const row = await db
-    .prepare(`SELECT ${FULL_COLUMNS} FROM episodes WHERE env = ?1 AND slug = ?2 LIMIT 1`)
+    .prepare(`SELECT e.env, e.slug, e.kind, e.date, e.legacy_slug, e.series_id, e.episode_no,
+                     e.season, e.episode_major, e.episode_minor, e.title, e.summary, e.intro_content,
+                     e.blog_content, e.podcast_content, e.stories_json, e.tags_json,
+                     e.audio_url, e.audio_bytes, e.duration_sec, e.published_at, e.updated_at,
+                     s.title AS series_title
+              FROM episodes e
+              LEFT JOIN series s ON e.series_id = s.id
+              WHERE e.env = ?1 AND e.slug = ?2 LIMIT 1`)
     .bind(envName, slug)
     .first<EpisodeRow>()
   return row ?? null
@@ -115,20 +125,42 @@ export async function resolveLegacySlug(db: D1Database, envName: string, legacyS
   return row?.slug ?? null
 }
 
-/** 日报分页。走 idx_ep_daily_date，一条 SQL 拿一页 + 总数。 */
+/** 日报与最新剧集分页。优先 daily；若无 daily 则聚合全站剧集并按发布时间倒序排列。 */
 export async function listDailyPage(db: D1Database, envName: string, page: number, pageSize: number): Promise<Page<EpisodeListRow>> {
   const safePage = Math.max(1, Math.floor(page) || 1)
 
+  const countDaily = await db
+    .prepare(`SELECT COUNT(*) AS n FROM episodes WHERE env = ?1 AND kind = 'daily'`)
+    .bind(envName)
+    .first<{ n: number }>()
+
+  const hasDaily = (countDaily?.n ?? 0) > 0
+
+  const countQuery = hasDaily
+    ? `SELECT COUNT(*) AS n FROM episodes WHERE env = ?1 AND kind = 'daily'`
+    : `SELECT COUNT(*) AS n FROM episodes WHERE env = ?1`
+
+  const listQuery = hasDaily
+    ? `SELECT e.slug, e.kind, e.date, e.series_id, e.episode_no, e.season,
+              e.episode_major, e.episode_minor, e.title, e.summary, e.intro_content,
+              e.audio_url, e.audio_bytes, e.duration_sec, e.published_at, e.updated_at,
+              s.title AS series_title
+       FROM episodes e
+       LEFT JOIN series s ON e.series_id = s.id
+       WHERE e.env = ?1 AND e.kind = 'daily'
+       ORDER BY e.date DESC LIMIT ?2 OFFSET ?3`
+    : `SELECT e.slug, e.kind, e.date, e.series_id, e.episode_no, e.season,
+              e.episode_major, e.episode_minor, e.title, e.summary, e.intro_content,
+              e.audio_url, e.audio_bytes, e.duration_sec, e.published_at, e.updated_at,
+              s.title AS series_title
+       FROM episodes e
+       LEFT JOIN series s ON e.series_id = s.id
+       WHERE e.env = ?1
+       ORDER BY e.published_at DESC LIMIT ?2 OFFSET ?3`
+
   const [countRow, listed] = await Promise.all([
-    db
-      .prepare(`SELECT COUNT(*) AS n FROM episodes WHERE env = ?1 AND kind = 'daily'`)
-      .bind(envName)
-      .first<{ n: number }>(),
-    db
-      .prepare(`SELECT ${LIST_COLUMNS} FROM episodes WHERE env = ?1 AND kind = 'daily'
-                ORDER BY date DESC LIMIT ?2 OFFSET ?3`)
-      .bind(envName, pageSize, (safePage - 1) * pageSize)
-      .all<EpisodeListRow>(),
+    db.prepare(countQuery).bind(envName).first<{ n: number }>(),
+    db.prepare(listQuery).bind(envName, pageSize, (safePage - 1) * pageSize).all<EpisodeListRow>(),
   ])
 
   const total = countRow?.n ?? 0
@@ -187,9 +219,14 @@ export async function listSeasonPremieres(db: D1Database): Promise<UpcomingSeaso
 /** 系列全集，按期次正序。E8.5 会自然落在 E8 与 E10 之间。 */
 export async function listSeriesEpisodes(db: D1Database, envName: string, seriesId: string): Promise<EpisodeListRow[]> {
   const res = await db
-    .prepare(`SELECT ${LIST_COLUMNS} FROM episodes
-              WHERE env = ?1 AND series_id = ?2
-              ORDER BY season ASC, episode_major ASC, episode_minor ASC`)
+    .prepare(`SELECT e.slug, e.kind, e.date, e.series_id, e.episode_no, e.season,
+                     e.episode_major, e.episode_minor, e.title, e.summary, e.intro_content,
+                     e.audio_url, e.audio_bytes, e.duration_sec, e.published_at, e.updated_at,
+                     s.title AS series_title
+              FROM episodes e
+              LEFT JOIN series s ON e.series_id = s.id
+              WHERE e.env = ?1 AND e.series_id = ?2
+              ORDER BY e.season ASC, e.episode_major ASC, e.episode_minor ASC`)
     .bind(envName, seriesId)
     .all<EpisodeListRow>()
   return res.results ?? []

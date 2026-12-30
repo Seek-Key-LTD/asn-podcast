@@ -37,6 +37,9 @@ export function inferAudioType(src: string): string {
   const path = src.split('?')[0]?.toLowerCase() ?? ''
   const dot = path.lastIndexOf('.')
   const extension = dot === -1 ? '' : path.slice(dot)
+  if (extension === '.mp4' || path.includes('/video/')) {
+    return 'video/mp4'
+  }
   return AUDIO_TYPE_BY_EXTENSION[extension] ?? 'audio/mpeg'
 }
 
@@ -129,6 +132,8 @@ export function buildEpisodeFromRow(
 
   const audioSrc = buildAudioUrl(staticHost, row.audio_url, row.updated_at)
 
+  const seriesTitle = (row as Partial<EpisodeRow>).series_title ?? options.seriesTitle
+
   return {
     id: row.slug,
     title: row.title,
@@ -144,7 +149,7 @@ export function buildEpisodeFromRow(
     kind: row.kind,
     episodeNo: row.episode_no ?? undefined,
     seriesId: row.series_id ?? undefined,
-    seriesTitle: options.seriesTitle,
+    seriesTitle,
   }
 }
 

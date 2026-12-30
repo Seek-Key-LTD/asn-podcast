@@ -42,6 +42,8 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
   const showNotesTitle = `打开《${episode.title}》的节目详情页`
   const externalLinkTitle = '在新标签页打开外部链接'
 
+  const isVideo = episode.audio.type === 'video/mp4' || episode.seriesId === 'handscroll' || episode.audio.src.includes('.mp4')
+
   return (
     <li className="list-none">
       <article
@@ -59,16 +61,34 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
         itemType="https://schema.org/PodcastEpisode"
       >
         <meta itemProp="url" content={linkHref} />
-        <time
-          dateTime={isoPublishedDate}
-          className={`
-            text-xs text-muted-foreground
-            md:text-sm
-          `}
-          itemProp="datePublished"
-        >
-          {dateFormatter}
-        </time>
+        <div className="flex flex-wrap items-center gap-2">
+          {episode.seriesTitle && (
+            <span className="rounded-md border border-theme/30 bg-theme/10 px-2 py-0.5 text-xs font-semibold text-theme">
+              {episode.seriesTitle}
+            </span>
+          )}
+          {episode.episodeNo && (
+            <span className="rounded-md border border-border bg-muted/60 px-2 py-0.5 text-xs font-mono text-muted-foreground">
+              {episode.episodeNo}
+            </span>
+          )}
+          {isVideo ? (
+            <span className="inline-flex items-center gap-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-xs font-semibold text-rose-400">
+              🎬 1080p 巡卷母带
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-400">
+              🎧 全景声音频
+            </span>
+          )}
+          <time
+            dateTime={isoPublishedDate}
+            className="text-xs text-muted-foreground ml-auto md:text-sm"
+            itemProp="datePublished"
+          >
+            {dateFormatter}
+          </time>
+        </div>
         <h3 className={`
           text-xl/tight font-bold text-pretty wrap-break-word text-foreground
           md:text-2xl
@@ -156,7 +176,7 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
                   `}
                   />
                 )}
-            <span>{isCurrentlyPlaying ? '暂停' : '播放'}</span>
+            <span>{isCurrentlyPlaying ? '暂停' : (isVideo ? '播放音画' : '播放音频')}</span>
           </button>
           <span className="text-muted-foreground">/</span>
           <Link
@@ -168,7 +188,7 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
             title={showNotesTitle}
             aria-label={showNotesTitle}
           >
-            查看详情
+            {isVideo ? '长卷影院与考据 🎬' : '对账详情与讲义 📜'}
           </Link>
         </div>
       </article>

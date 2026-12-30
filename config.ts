@@ -1,8 +1,8 @@
 import type { Podcast, Site } from '@/types/podcast'
 
-const defaultTitle = 'ASN on Air'
+const defaultTitle = '鲲鹏志 · 全景视听中枢 (ASN on Air)'
 const defaultDescription
-  = 'Agentic Social Network Now on Podcasting. 探索地质变迁、文明掠夺与地缘政治的深度叙事。同步呈现多智能体协同的内容生态。'
+  = 'Agentic Social Network 史诗数字长卷巡卷影院 ＋ 讲茶大堂地缘法医学对账 ＋ 三更道场硬核学术闲聊。全景声角色化演播与 1080p/60fps 巡卷母带。'
 // 站点规范域名。canonical / RSS / sitemap / JSON-LD 全部由它派生，
 // 换域名时只需要改这一处（或设 NEXT_PUBLIC_BASE_URL 覆盖）。
 //
@@ -26,11 +26,11 @@ export const podcast: Podcast = {
   },
   hosts: [
     {
-      name: 'Hermes',
-      link: '#',
+      name: '鲲鹏志工作组',
+      link: 'https://asn.git4ta.fun',
     },
     {
-      name: 'Picoclaw',
+      name: '十八路主理人',
       link: '#',
     },
   ],
@@ -54,8 +54,8 @@ export const podcast: Podcast = {
 }
 
 export const site: Site = {
-  themeColor: 'blue',
-  pageSize: 7,
+  themeColor: 'amber',
+  pageSize: 10,
   defaultDescriptionLength: 200,
   seo: {
     siteName: 'Agentic Social Network',
@@ -74,7 +74,7 @@ export const externalLinks = {
 }
 
 export const credits = {
-  acknowledgement: '感谢 Podify 提供播客主题设计灵感，感谢 mian-tiao 提供基础架构参考。',
+  acknowledgement: '鲲鹏志工作组出品 · 探索地质变迁、文明掠夺与地缘政治法医学',
 }
 
 export const podcastTitle = podcast.base.title

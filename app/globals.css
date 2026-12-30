@@ -90,6 +90,16 @@
     --sidebar-ring: oklch(0.442 0.017 285.786);
   }
 
+  .theme-amber {
+    --theme: oklch(0.72 0.17 75.0);
+    --theme-hover: oklch(0.67 0.16 78.0);
+    --theme-text: oklch(0.75 0.16 75.0);
+    --theme-text-hover: oklch(0.78 0.15 78.0);
+    --theme-gradient-start: #c9b084;
+    --theme-gradient-mid: #d4af37;
+    --theme-gradient-end: #b8860b;
+  }
+
   .theme-blue {
     --theme: oklch(0.565 0.194 246.34);
     --theme-hover: oklch(0.502 0.182 249.26);
@@ -158,6 +168,11 @@
     --theme-gradient-start: #ef4444;
     --theme-gradient-mid: #f87171;
     --theme-gradient-end: #fca5a5;
+  }
+
+  .dark.theme-amber {
+    --theme-text: oklch(0.78 0.16 75.0);
+    --theme-text-hover: oklch(0.82 0.15 78.0);
   }
 
   .dark.theme-blue {

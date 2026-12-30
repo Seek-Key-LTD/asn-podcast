@@ -6,6 +6,7 @@ export type ThemeColor
     | 'yellow'
     | 'orange'
     | 'red'
+    | 'amber'
 
 export interface Site {
   themeColor: ThemeColor

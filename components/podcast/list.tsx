@@ -68,6 +68,8 @@ export async function PodcastList({ currentPage }: PodcastListProps) {
         currentPage={page.page}
         totalPages={page.totalPages}
         podcastInfo={podcastInfo}
+        heading="鲲鹏志 · 全景视听中心"
+        listHeading="全站最新发布动态"
       >
         <SeriesShelf series={series} />
       </Podcast>

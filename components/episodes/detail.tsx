@@ -94,6 +94,7 @@ interface EpisodeDetailContentProps extends EpisodeDetailProps {
 }
 
 function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailContentProps) {
+  const isVideo = episode.audio.type === 'video/mp4' || episode.seriesId === 'handscroll' || episode.audio.src.includes('.mp4')
   const isoPublishedDate = toIsoDateString(episode.published)
   const publishedDateLabel = formatZhCnUtcDate(episode.published)
   const headlineId = useId()
@@ -271,6 +272,36 @@ function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailCont
             <EpisodeFullscreenToggle className="shrink-0 self-center" />
           </div>
         </header>
+
+        {isVideo && (
+          <div className="my-8 overflow-hidden rounded-2xl border border-border/80 bg-black shadow-2xl">
+            <div className="relative aspect-video w-full bg-black">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                src={episode.audio.src}
+                className="size-full object-contain"
+              >
+                您的浏览器不支持 HTML5 视频播放。
+              </video>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border/40 bg-card/70 px-5 py-3.5 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2 font-mono">
+                <span className="inline-block size-2 rounded-full bg-rose-500 animate-pulse" />
+                <span className="font-semibold text-foreground/90">史诗数字长卷 · 1080p/60fps 电影巡卷母带</span>
+                <span className="hidden sm:inline text-muted-foreground/70">· Cloudflare R2 边缘串流 (HTTP 206)</span>
+              </div>
+              <a
+                href={episode.audio.src}
+                download={`${episode.id.replace('/', '-')}.mp4`}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-500/10 border border-rose-500/20 px-3.5 py-1.5 font-medium text-rose-400 transition-colors hover:bg-rose-500/20"
+              >
+                ⬇️ 下载无损巡卷母带 (MP4)
+              </a>
+            </div>
+          </div>
+        )}
 
         <div
           className={cn(
