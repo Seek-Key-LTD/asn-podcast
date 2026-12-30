@@ -12,12 +12,6 @@
   "ai": {
     "binding": "AI"
   },
-  "vectorize": [
-    {
-      "binding": "VECTORIZE_KUNPENGZHI",
-      "index_name": "kunpengzhi-books"
-    }
-  ],
   "assets": {
     "directory": "./static"
   },
