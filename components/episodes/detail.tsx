@@ -12,9 +12,11 @@ import remarkGfm from 'remark-gfm'
 import { ImageZoom } from '@/components/common/image-zoom'
 import { Waveform } from '@/components/common/waveform'
 import { EpisodeFullscreenToggle } from '@/components/episodes/fullscreen-toggle'
+import { MindnoteStage } from '@/components/mindnote/stage'
 import { useEpisodeFullscreen } from '@/hooks/use-episode-fullscreen'
 import { formatZhCnUtcDate, toIsoDateString } from '@/lib/date'
 import { extractImagesFromMarkdown } from '@/lib/markdown'
+import { resolveMindnoteInfo } from '@/lib/mindnote'
 import { cn } from '@/lib/utils'
 import { completePageNavigation } from '@/stores/page-store'
 import { getPlayerStore, pause, play, setCurrentEpisode } from '@/stores/player-store'
@@ -95,6 +97,7 @@ interface EpisodeDetailContentProps extends EpisodeDetailProps {
 
 function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailContentProps) {
   const isVideo = episode.audio.type === 'video/mp4' || episode.seriesId === 'handscroll' || episode.audio.src.includes('.mp4')
+  const mindnote = resolveMindnoteInfo(episode.id)
   const isoPublishedDate = toIsoDateString(episode.published)
   const publishedDateLabel = formatZhCnUtcDate(episode.published)
   const headlineId = useId()
@@ -272,6 +275,10 @@ function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailCont
             <EpisodeFullscreenToggle className="shrink-0 self-center" />
           </div>
         </header>
+
+        {mindnote && (
+          <MindnoteStage mindnote={mindnote} defaultExpanded={true} />
+        )}
 
         {isVideo && (
           <div className="my-8 overflow-hidden rounded-2xl border border-border/80 bg-black shadow-2xl">

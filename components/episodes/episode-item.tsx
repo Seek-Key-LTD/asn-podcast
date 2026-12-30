@@ -7,6 +7,7 @@ import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { formatZhCnUtcDate, toIsoDateString } from '@/lib/date'
+import { resolveMindnoteInfo } from '@/lib/mindnote'
 import { cn } from '@/lib/utils'
 import { getPlayerStore, pause, play, setCurrentEpisode } from '@/stores/player-store'
 
@@ -43,6 +44,7 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
   const externalLinkTitle = '在新标签页打开外部链接'
 
   const isVideo = episode.audio.type === 'video/mp4' || episode.seriesId === 'handscroll' || episode.audio.src.includes('.mp4')
+  const mindnote = resolveMindnoteInfo(episode.id)
 
   return (
     <li className="list-none">
@@ -80,6 +82,15 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
             <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-400">
               🎧 全景声音频
             </span>
+          )}
+          {mindnote && (
+            <Link
+              href={`/mindnote/${mindnote.slug}`}
+              className="inline-flex items-center gap-1 rounded-md border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-xs font-semibold text-teal-300 hover:bg-teal-500/20 transition-colors"
+              title="打开多幕 Mindnote 课件黑板"
+            >
+              🧠 课件 ({mindnote.actsRange})
+            </Link>
           )}
           <time
             dateTime={isoPublishedDate}
@@ -190,6 +201,18 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
           >
             {isVideo ? '长卷影院与考据 🎬' : '对账详情与讲义 📜'}
           </Link>
+          {mindnote && (
+            <>
+              <span className="text-muted-foreground">/</span>
+              <Link
+                href={`/mindnote/${mindnote.slug}`}
+                className="cursor-pointer font-medium text-teal-400 hover:text-teal-300"
+                title="打开本期多幕 Mindnote 课件黑板"
+              >
+                Mindnote 课件 🧠
+              </Link>
+            </>
+          )}
         </div>
       </article>
     </li>
