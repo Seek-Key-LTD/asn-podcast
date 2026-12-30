@@ -4,7 +4,6 @@ import type { RemixiconComponentType } from '@remixicon/react'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import type { PodcastInfo as PodcastInfoData } from '@/types/podcast'
 import { RiAppleFill, RiHeadphoneLine, RiRssLine, RiVideoLine, RiYoutubeFill } from '@remixicon/react'
-import { Image } from '@unpic/react'
 import Link from 'next/link'
 import { useId, useMemo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
@@ -52,14 +51,7 @@ const platformIcons: Record<string, PlatformConfig> = {
   },
 }
 
-const coverImageOperations = {
-  wsrv: {
-    a: 'entropy',
-    fit: 'cover',
-    q: 88,
-    we: true,
-  },
-} as const
+
 
 interface PodcastInfoProps {
   podcastInfo: PodcastInfoData
@@ -143,17 +135,14 @@ export function PodcastInfo({ podcastInfo }: PodcastInfoProps) {
             lg:max-w-md
           `}
         >
-          <Image
-            className="size-full rounded-2xl object-cover"
-            src={coverSrc}
+          <img
+            className="size-full rounded-2xl object-cover shadow-2xl border border-border/80 transition-transform duration-300 hover:scale-[1.02]"
+            src={cover}
             alt={coverAlt}
-            layout="constrained"
             width={640}
             height={640}
-            fallback="wsrv"
-            operations={coverImageOperations}
-            objectFit="cover"
-            priority
+            loading="eager"
+            fetchPriority="high"
           />
         </Link>
         <figcaption className="sr-only">{title}</figcaption>

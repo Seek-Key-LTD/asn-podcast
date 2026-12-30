@@ -22,7 +22,7 @@ export const podcast: Podcast = {
     title: defaultTitle,
     description: defaultDescription,
     link: defaultBaseUrl,
-    cover: '/logo.png',
+    cover: '/cover.jpg',
   },
   hosts: [
     {
