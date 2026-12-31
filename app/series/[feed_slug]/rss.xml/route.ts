@@ -10,8 +10,15 @@ export async function GET(
   { params }: { params: Promise<{ feed_slug: string }> },
 ) {
   const { feed_slug: feedSlug } = await params
-  if (feedSlug === 'handscroll') {
-    return Response.redirect('https://asn.git4ta.fun/video.xml', 301)
-  }
-  return Response.redirect('https://asn.git4ta.fun/podcast.xml', 301)
+  const targetUrl = feedSlug === 'handscroll'
+    ? 'https://asn.git4ta.fun/video.xml'
+    : 'https://asn.git4ta.fun/podcast.xml'
+
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: targetUrl,
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+    },
+  })
 }
