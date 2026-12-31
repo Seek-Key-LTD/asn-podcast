@@ -52,7 +52,7 @@ export async function PodcastList({ currentPage }: PodcastListProps) {
         'url': podcast.base.link,
         'image': getAbsoluteUrl(podcast.base.cover),
         'inLanguage': 'zh-CN',
-        'webFeed': getAbsoluteUrl('/rss.xml'),
+        'webFeed': 'https://asn.git4ta.fun/podcast.xml',
         'publisher': {
           '@id': `${podcast.base.link}/#organization`,
         },

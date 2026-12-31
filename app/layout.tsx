@@ -44,7 +44,7 @@ export const metadata = {
   alternates: {
     canonical: podcast.base.link,
     types: {
-      'application/rss+xml': getAbsoluteUrl('/rss.xml'),
+      'application/rss+xml': 'https://asn.git4ta.fun/podcast.xml',
     },
   },
   openGraph: {

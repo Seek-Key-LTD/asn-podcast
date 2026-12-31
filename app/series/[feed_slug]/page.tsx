@@ -60,7 +60,9 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
         'url': base,
         'image': getAbsoluteUrl(series.cover ?? podcast.base.cover),
         'inLanguage': 'zh-CN',
-        'webFeed': getAbsoluteUrl(`/series/${series.feed_slug}/rss.xml`),
+        'webFeed': feedSlug === 'handscroll'
+          ? 'https://asn.git4ta.fun/video.xml'
+          : 'https://asn.git4ta.fun/podcast.xml',
         'numberOfEpisodes': rows.length,
       },
     ],

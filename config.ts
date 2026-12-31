@@ -15,7 +15,7 @@ const defaultDescription
 const configuredBaseUrl = (import.meta as { env?: Record<string, string | undefined> })
   .env
   ?.NEXT_PUBLIC_BASE_URL
-const defaultBaseUrl = configuredBaseUrl ?? 'https://podcastplayer.git4ta.fun'
+const defaultBaseUrl = configuredBaseUrl ?? 'https://asn.git4ta.fun'
 
 export const podcast: Podcast = {
   base: {
@@ -70,7 +70,7 @@ export const site: Site = {
 
 export const externalLinks = {
   github: 'https://github.com/Seek-Key-LTD/asn-podcast',
-  rss: '/rss.xml',
+  rss: 'https://asn.git4ta.fun/podcast.xml',
 }
 
 export const credits = {

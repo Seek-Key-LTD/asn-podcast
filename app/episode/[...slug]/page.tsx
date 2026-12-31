@@ -138,7 +138,9 @@ export default async function EpisodePage({ params, searchParams }: EpisodePageP
         'url': series ? `${podcast.base.link}/series/${series.feed_slug}` : podcast.base.link,
         'image': getAbsoluteUrl(series?.cover ?? podcast.base.cover),
         'inLanguage': 'zh-CN',
-        'webFeed': getAbsoluteUrl(series ? `/series/${series.feed_slug}/rss.xml` : '/rss.xml'),
+        'webFeed': series?.feed_slug === 'handscroll'
+          ? 'https://asn.git4ta.fun/video.xml'
+          : 'https://asn.git4ta.fun/podcast.xml',
         'publisher': {
           '@id': organizationId,
         },
