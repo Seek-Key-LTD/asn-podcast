@@ -3,6 +3,7 @@
 import type { MindnoteInfo } from '@/lib/mindnote'
 import Link from 'next/link'
 import { useState } from 'react'
+import { resolveHandscrollInfo } from '@/lib/handscroll'
 
 interface MindnoteStageProps {
   mindnote: MindnoteInfo
@@ -17,6 +18,7 @@ export function MindnoteStage({
 }: MindnoteStageProps) {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded)
   const standaloneUrl = `/mindnote/${mindnote.slug}`
+  const handscroll = resolveHandscrollInfo(mindnote.slug)
 
   return (
     <section
@@ -68,8 +70,19 @@ export function MindnoteStage({
               className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-slate-700/60 px-2.5 py-1.5 text-xs text-slate-400 hover:text-slate-200"
               title="在新窗口打开课件"
             >
-              外部直达 ↗
+              课件直达 ↗
             </a>
+            {handscroll && (
+              <a
+                href={handscroll.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
+                title="观摩本案对应数字长卷与极坐标璇玑谱"
+              >
+                长卷展厅 📜 ↗
+              </a>
+            )}
           </div>
         </div>
 

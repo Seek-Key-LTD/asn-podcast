@@ -12,10 +12,12 @@ import remarkGfm from 'remark-gfm'
 import { ImageZoom } from '@/components/common/image-zoom'
 import { Waveform } from '@/components/common/waveform'
 import { EpisodeFullscreenToggle } from '@/components/episodes/fullscreen-toggle'
+import { HandscrollStage } from '@/components/handscroll/stage'
 import { MindnoteStage } from '@/components/mindnote/stage'
 import { useEpisodeFullscreen } from '@/hooks/use-episode-fullscreen'
 import { formatZhCnUtcDate, toIsoDateString } from '@/lib/date'
 import { extractImagesFromMarkdown } from '@/lib/markdown'
+import { resolveHandscrollInfo } from '@/lib/handscroll'
 import { resolveMindnoteInfo } from '@/lib/mindnote'
 import { cn } from '@/lib/utils'
 import { completePageNavigation } from '@/stores/page-store'
@@ -98,6 +100,7 @@ interface EpisodeDetailContentProps extends EpisodeDetailProps {
 function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailContentProps) {
   const isVideo = episode.audio.type === 'video/mp4' || episode.seriesId === 'handscroll' || episode.audio.src.includes('.mp4')
   const mindnote = resolveMindnoteInfo(episode.id)
+  const handscroll = resolveHandscrollInfo(episode.id)
   const isoPublishedDate = toIsoDateString(episode.published)
   const publishedDateLabel = formatZhCnUtcDate(episode.published)
   const headlineId = useId()
@@ -276,6 +279,10 @@ function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailCont
           </div>
         </header>
 
+        {handscroll && (
+          <HandscrollStage handscroll={handscroll} defaultExpanded={false} />
+        )}
+
         {mindnote && (
           <MindnoteStage mindnote={mindnote} defaultExpanded={true} />
         )}
@@ -300,13 +307,25 @@ function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailCont
                 <span className="font-semibold text-foreground/90">史诗数字长卷 · 1080p/60fps 电影巡卷母带</span>
                 <span className="hidden sm:inline text-muted-foreground/70">· Cloudflare R2 边缘串流 (HTTP 206)</span>
               </div>
-              <a
-                href={episode.audio.src}
-                download={`${episode.id.replace('/', '-')}.mp4`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-500/10 border border-rose-500/20 px-3.5 py-1.5 font-medium text-rose-400 transition-colors hover:bg-rose-500/20"
-              >
-                ⬇️ 下载无损巡卷母带 (MP4)
-              </a>
+              <div className="flex flex-wrap items-center gap-2">
+                {handscroll && (
+                  <a
+                    href={handscroll.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-1.5 font-medium text-white shadow-md shadow-rose-900/40 transition-colors hover:bg-rose-500"
+                  >
+                    📜 打开全屏长卷展厅 ↗
+                  </a>
+                )}
+                <a
+                  href={episode.audio.src}
+                  download={`${episode.id.replace('/', '-')}.mp4`}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-rose-500/10 border border-rose-500/20 px-3.5 py-1.5 font-medium text-rose-400 transition-colors hover:bg-rose-500/20"
+                >
+                  ⬇️ 下载无损巡卷母带 (MP4)
+                </a>
+              </div>
             </div>
           </div>
         )}

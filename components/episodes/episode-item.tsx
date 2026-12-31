@@ -7,6 +7,7 @@ import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { formatZhCnUtcDate, toIsoDateString } from '@/lib/date'
+import { resolveHandscrollInfo } from '@/lib/handscroll'
 import { resolveMindnoteInfo } from '@/lib/mindnote'
 import { cn } from '@/lib/utils'
 import { getPlayerStore, pause, play, setCurrentEpisode } from '@/stores/player-store'
@@ -45,6 +46,7 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
 
   const isVideo = episode.audio.type === 'video/mp4' || episode.seriesId === 'handscroll' || episode.audio.src.includes('.mp4')
   const mindnote = resolveMindnoteInfo(episode.id)
+  const handscroll = resolveHandscrollInfo(episode.id)
 
   return (
     <li className="list-none">
@@ -221,6 +223,20 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
               >
                 Mindnote 课件 🧠
               </Link>
+            </>
+          )}
+          {handscroll && (
+            <>
+              <span className="text-muted-foreground">/</span>
+              <a
+                href={handscroll.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer font-medium text-rose-400 hover:text-rose-300"
+                title="打开全景数字长卷与极坐标璇玑谱互动展厅"
+              >
+                全景长卷展厅 📜 ↗
+              </a>
             </>
           )}
         </div>
