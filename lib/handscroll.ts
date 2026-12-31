@@ -9,11 +9,11 @@ export interface HandscrollInfo {
 
 export const HANDSCROLL_REGISTRY: Record<string, HandscrollInfo> = {
   'iron-curtain': {
-    slug: 'iron-curtain',
-    title: '《短歌行 · 铁幕行》手卷全图 · 纯魏碑无圈点 · 楚风全景',
-    desc: '古法魏碑白文，零标点，楚风全景手卷。38列垂直流气贯长虹，300秒重构冷战铁幕对峙与文明裂变之壮阔诗篇。',
-    url: 'https://asn.git4ta.fun/handscroll/iron-curtain/',
-    videoUrl: 'https://asn.git4ta.fun/handscroll/iron-curtain/video/iron-curtain.mp4',
+    slug: 'case20-chaowendao',
+    title: '《第八期 · 短歌行 · 铁幕行（我主沧桑）》数字长卷 · 电影巡卷母带',
+    desc: '第八期《双约记 · 铁幕》定场长卷。古法魏碑白文，零标点楚风全景。240秒交响母钟与极坐标璇玑星历驱动。',
+    url: 'https://asn.git4ta.fun/handscroll/case20-chaowendao/',
+    videoUrl: 'https://asn.git4ta.fun/handscroll/case20-chaowendao/video/case20-chaowendao.mp4',
     poster: '/covers/iron-curtain.jpg',
   },
   'kunlun-tianwen': {
@@ -102,10 +102,11 @@ export const HANDSCROLL_REGISTRY: Record<string, HandscrollInfo> = {
   },
   'case20-chaowendao': {
     slug: 'case20-chaowendao',
-    title: '《第二季先行篇 · 房车朝闻道 · 六畜兴旺》数字长卷 · 电影巡卷母带',
-    desc: '第二季《六畜兴旺》之序幕长卷。房车朝闻道，实业与生计的底层重构。',
+    title: '《第八期 · 短歌行 · 铁幕行（我主沧桑）》数字长卷 · 电影巡卷母带',
+    desc: '第八期《双约记 · 铁幕》定场长卷。古法魏碑白文，零标点楚风全景。240秒交响母钟与极坐标璇玑星历驱动。',
     url: 'https://asn.git4ta.fun/handscroll/case20-chaowendao/',
     videoUrl: 'https://asn.git4ta.fun/handscroll/case20-chaowendao/video/case20-chaowendao.mp4',
+    poster: '/covers/iron-curtain.jpg',
   },
   'case30-wuzi': {
     slug: 'case30-wuzi',
@@ -131,7 +132,7 @@ export const EPISODE_HANDSCROLL_MAP: Record<string, string> = {
   's01e05': 'case05-yuliang',
   's01e06': 'case06-zhiliao',
   's01e07': 'case07-qingbao',
-  's01e08': 'iron-curtain',
+  's01e08': 'case20-chaowendao',
   's01e09': 'case09-xifengyan',
   's01e10': 'case10-guanxiang',
   's01e11': 'case11-kuangtu',
