@@ -50,6 +50,11 @@ export const podcast: Podcast = {
       name: 'Spotify',
       link: 'https://open.spotify.com/show/30nJY6Llb1bzjnPbkyp8lG',
     },
+    {
+      id: 'xiaoyuzhou',
+      name: '小宇宙',
+      link: 'https://namecard.xiaoyuzhoufm.com/fgetn',
+    },
   ],
 }
 
