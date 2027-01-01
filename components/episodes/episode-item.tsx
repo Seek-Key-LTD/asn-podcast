@@ -120,15 +120,20 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
             <span itemProp="name">{episode.title}</span>
           </Link>
         </h3>
-        {(episode.id === 'handscroll/case20-chaowendao' || episode.id === 'handscroll/iron-curtain') && (
-          <div className="my-1 aspect-square w-32 sm:w-40 overflow-hidden rounded-xl border border-border/80 shadow-md">
+        {handscroll?.poster && (
+          <Link
+            href={linkHref}
+            className="my-1 block aspect-video w-52 sm:w-64 overflow-hidden rounded-xl border border-border/80 bg-muted/40 shadow-md"
+            title={episodeLinkTitle}
+          >
             <img
-              src="/covers/iron-curtain.jpg"
+              src={handscroll.poster}
               alt={episode.title}
               className="size-full object-cover transition-transform duration-300 hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
-          </div>
+          </Link>
         )}
         {episode.description && (
           <div
