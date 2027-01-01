@@ -10,6 +10,7 @@ import { CurrentTime, Duration } from '@/components/player/time-info'
 import { TimeSliders } from '@/components/player/time-sliders'
 import { Mute, Volume } from '@/components/player/volume'
 import { cn } from '@/lib/utils'
+import { resolveTranscriptUrl } from '@/lib/transcript-url'
 import { getPlayerStore, toggleTranscript } from '@/stores/player-store'
 
 export function PlayerLayout() {
@@ -76,19 +77,21 @@ export function PlayerLayout() {
         >
           <div className="flex items-center gap-4">
             <Speed />
-            <button
-              type="button"
-              onClick={toggleTranscript}
-              className={cn(`
-                rounded-md px-2 py-1 text-xs transition-colors
-                hover:bg-white/10
-              `, isTranscriptOpen
-                ? `text-foreground`
-                : `text-muted-foreground`)}
-              aria-pressed={isTranscriptOpen}
-            >
-              逐字稿 / 词
-            </button>
+            {resolveTranscriptUrl(currentEpisode) && (
+              <button
+                type="button"
+                onClick={toggleTranscript}
+                className={cn(`
+                  rounded-md px-2 py-1 text-xs transition-colors
+                  hover:bg-white/10
+                `, isTranscriptOpen
+                  ? `text-foreground`
+                  : `text-muted-foreground`)}
+                aria-pressed={isTranscriptOpen}
+              >
+                逐字稿 / 词
+              </button>
+            )}
             <div className="flex items-center">
               <Mute />
               <Volume />
