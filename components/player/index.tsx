@@ -3,7 +3,6 @@
 import { useStore } from '@tanstack/react-store'
 import {
   MediaPlayer,
-
   MediaProvider,
   useMediaPlayer,
 } from '@vidstack/react'
@@ -12,13 +11,45 @@ import { PlayerLayout } from '@/components/player/layout'
 import { SyncedTranscript } from '@/components/player/synced-transcript'
 import { useEpisodeFullscreen } from '@/hooks/use-episode-fullscreen'
 import { cn } from '@/lib/utils'
-import { getPlayerStore, pause, play, setIsPlaying, setIsSourceChanging } from '@/stores/player-store'
+import {
+  getPlayerStore,
+  pause,
+  play,
+  registerPlayerInstance,
+  setIsPlaying,
+  setIsSourceChanging,
+} from '@/stores/player-store'
 
 function PlayerContent() {
   const player = useMediaPlayer()
   const playerStore = getPlayerStore()
   const currentEpisode = useStore(playerStore, state => state.currentEpisode)
   const isPlaying = useStore(playerStore, state => state.isPlaying)
+  const playRequestId = useStore(playerStore, state => state.playRequestId)
+
+  useEffect(() => {
+    registerPlayerInstance(player ?? null)
+    return () => {
+      registerPlayerInstance(null)
+    }
+  }, [player])
+
+  // Imperatively drive @vidstack/react MediaPlayer when store isPlaying / episode changes
+  useEffect(() => {
+    if (!player || !currentEpisode)
+      return
+
+    if (isPlaying) {
+      if (player.paused) {
+        void player.play().catch((err) => {
+          console.warn('Deferred play attempt pending media ready:', err)
+        })
+      }
+    }
+    else if (!player.paused) {
+      void player.pause().catch(() => {})
+    }
+  }, [player, currentEpisode?.audio.src, isPlaying, playRequestId])
 
   useEffect(() => {
     if (!player)
@@ -26,6 +57,14 @@ function PlayerContent() {
 
     const handleCanPlay = () => {
       setIsSourceChanging(false)
+      if (playerStore.state.isPlaying && player.paused) {
+        void player.play().catch(() => {})
+      }
+    }
+    const handleLoadedMetadata = () => {
+      if (playerStore.state.isPlaying && player.paused) {
+        void player.play().catch(() => {})
+      }
     }
     const handlePlay = () => {
       setIsSourceChanging(false)
@@ -42,12 +81,14 @@ function PlayerContent() {
     }
 
     player.addEventListener('can-play', handleCanPlay)
+    player.addEventListener('loaded-metadata', handleLoadedMetadata)
     player.addEventListener('play', handlePlay)
     player.addEventListener('pause', handlePause)
     player.addEventListener('ended', handleEnded)
 
     return () => {
       player.removeEventListener('can-play', handleCanPlay)
+      player.removeEventListener('loaded-metadata', handleLoadedMetadata)
       player.removeEventListener('play', handlePlay)
       player.removeEventListener('pause', handlePause)
       player.removeEventListener('ended', handleEnded)
@@ -118,10 +159,9 @@ export function Player() {
       <MediaPlayer
         src={currentEpisode?.audio.src}
         autoPlay={isPlaying}
-        paused={!isPlaying}
         viewType="audio"
         streamType="on-demand"
-        preload="none"
+        preload="metadata"
         logLevel="warn"
         playsInline
         title={currentEpisode?.title || ''}
