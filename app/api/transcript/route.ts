@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server'
 export const dynamic = 'force-dynamic'
 
 const ALLOWED_TRANSCRIPT_HOSTS = new Set([
+  'astro-drupal.git4ta.fun',
+  'asn.git4ta.fun',
   'podcast-r2.git4ta.fun',
   'cernet-s3.git4ta.fun',
 ])
