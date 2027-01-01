@@ -293,7 +293,7 @@ function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailCont
               <video
                 controls
                 playsInline
-                preload="metadata"
+                preload="none"
                 poster={handscroll?.poster}
                 src={episode.audio.src}
                 className="size-full object-contain"
