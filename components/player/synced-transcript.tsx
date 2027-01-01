@@ -5,12 +5,11 @@ import { useStore } from '@tanstack/react-store'
 import { useMediaPlayer, useMediaState } from '@vidstack/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { parseTranscript } from '@/lib/transcript-parser'
+import { resolveTranscriptUrl } from '@/lib/transcript-url'
 import { cn } from '@/lib/utils'
 import { getPlayerStore } from '@/stores/player-store'
 
-function transcriptUrl(src: string): string {
-  return src.replace(/\.(?:mp3|m4a|wav)(?:\?.*)?$/i, '.lrc')
-}
+
 
 export function SyncedTranscript() {
   const player = useMediaPlayer()
@@ -24,7 +23,7 @@ export function SyncedTranscript() {
   const scrollLockUntil = useRef(0)
   const lineRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
-  const url = useMemo(() => episode ? transcriptUrl(episode.audio.src) : null, [episode])
+  const url = useMemo(() => resolveTranscriptUrl(episode), [episode])
   const effectiveTimeMs = currentTime * 1000 + offsetMs
   const activeCue = cues.find(cue => effectiveTimeMs >= cue.timeMs && effectiveTimeMs < cue.endTimeMs)
 
