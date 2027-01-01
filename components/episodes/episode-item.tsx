@@ -206,18 +206,22 @@ export function EpisodeItem({ episode }: EpisodeItemProps) {
                 )}
             <span>{isCurrentlyPlaying ? '暂停' : (isVideo ? '播放音画' : '播放音频')}</span>
           </button>
-          <span className="text-muted-foreground">/</span>
-          <Link
-            href={linkHref}
-            className={`
-              cursor-pointer font-medium text-theme-text
-              hover:text-theme-text-hover
-            `}
-            title={showNotesTitle}
-            aria-label={showNotesTitle}
-          >
-            {isVideo ? '长卷影院与考据 🎬' : '对账详情与讲义 📜'}
-          </Link>
+          {!mindnote && (
+            <>
+              <span className="text-muted-foreground">/</span>
+              <Link
+                href={linkHref}
+                className={`
+                  cursor-pointer font-medium text-theme-text
+                  hover:text-theme-text-hover
+                `}
+                title={showNotesTitle}
+                aria-label={showNotesTitle}
+              >
+                {isVideo ? '长卷影院与考据 🎬' : '节目详情'}
+              </Link>
+            </>
+          )}
           {mindnote && (
             <>
               <span className="text-muted-foreground">/</span>
