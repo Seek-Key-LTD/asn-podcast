@@ -1,3 +1,4 @@
+import type { MediaPlayerInstance } from '@vidstack/react'
 import type { Episode } from '@/types/podcast'
 import { Store } from '@tanstack/store'
 
@@ -7,9 +8,15 @@ export interface PlayerStoreState {
   isSourceChanging: boolean
   selectionSource: 'default' | 'user' | null
   isTranscriptOpen: boolean
+  playRequestId: number
 }
 
 let playerStore: Store<PlayerStoreState> | null = null
+let activePlayer: MediaPlayerInstance | null = null
+
+export function registerPlayerInstance(instance: MediaPlayerInstance | null): void {
+  activePlayer = instance
+}
 
 function createPlayerStore(): Store<PlayerStoreState> {
   return new Store<PlayerStoreState>({
@@ -18,6 +25,7 @@ function createPlayerStore(): Store<PlayerStoreState> {
     isSourceChanging: false,
     selectionSource: null,
     isTranscriptOpen: false,
+    playRequestId: 0,
   })
 }
 
@@ -47,13 +55,18 @@ export function getPlayerStore(): Store<PlayerStoreState> {
 
 export function setCurrentEpisode(episode: Episode): void {
   const store = getPlayerStore()
+  const isSame = store.state.currentEpisode?.id === episode.id
   store.setState(state => ({
     ...state,
     currentEpisode: episode,
     isPlaying: true,
-    isSourceChanging: state.currentEpisode?.id !== episode.id,
+    isSourceChanging: !isSame,
     selectionSource: 'user',
+    playRequestId: state.playRequestId + 1,
   }))
+  if (isSame && activePlayer) {
+    void activePlayer.play().catch(() => {})
+  }
 }
 
 export function setDefaultEpisode(episode: Episode): void {
@@ -76,12 +89,16 @@ export function setDefaultEpisode(episode: Episode): void {
 
 export function clearPlayerEpisode(): void {
   const store = getPlayerStore()
+  if (activePlayer && !activePlayer.paused) {
+    void activePlayer.pause().catch(() => {})
+  }
   store.setState(() => ({
     currentEpisode: null,
     isPlaying: false,
     isSourceChanging: false,
     selectionSource: null,
     isTranscriptOpen: false,
+    playRequestId: 0,
   }))
 }
 
@@ -101,10 +118,21 @@ export function setIsSourceChanging(isSourceChanging: boolean): void {
 
 export function play(): void {
   const store = getPlayerStore()
-  store.setState(state => ({ ...state, isPlaying: true, selectionSource: 'user' }))
+  store.setState(state => ({
+    ...state,
+    isPlaying: true,
+    selectionSource: 'user',
+    playRequestId: state.playRequestId + 1,
+  }))
+  if (activePlayer) {
+    void activePlayer.play().catch(() => {})
+  }
 }
 
 export function pause(): void {
   const store = getPlayerStore()
   store.setState(state => ({ ...state, isPlaying: false, isSourceChanging: false }))
+  if (activePlayer && !activePlayer.paused) {
+    void activePlayer.pause().catch(() => {})
+  }
 }
