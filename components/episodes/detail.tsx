@@ -294,7 +294,7 @@ function EpisodeDetailContent({ episode, markdownComponents }: EpisodeDetailCont
                 controls
                 playsInline
                 preload="metadata"
-                poster={episode.id === 'handscroll/case20-chaowendao' || episode.id === 'handscroll/iron-curtain' ? '/covers/iron-curtain.jpg' : undefined}
+                poster={handscroll?.poster}
                 src={episode.audio.src}
                 className="size-full object-contain"
               >
