@@ -8,14 +8,6 @@ export interface HandscrollInfo {
 }
 
 export const HANDSCROLL_REGISTRY: Record<string, HandscrollInfo> = {
-  'iron-curtain': {
-    slug: 'case20-chaowendao',
-    title: '《第八期 · 短歌行 · 铁幕行（我主沧桑）》数字长卷 · 电影巡卷母带',
-    desc: '第八期《双约记 · 铁幕》定场长卷。古法魏碑白文，零标点楚风全景。240秒交响母钟与极坐标璇玑星历驱动。',
-    url: 'https://asn.git4ta.fun/handscroll/case20-chaowendao/',
-    videoUrl: 'https://asn.git4ta.fun/handscroll/case20-chaowendao/video/case20-chaowendao.mp4',
-    poster: '/covers/iron-curtain.jpg',
-  },
   'kunlun-tianwen': {
     slug: 'kunlun-tianwen',
     title: '《昆仑天问》骚体楚帛全本长卷 · 电影巡卷母带',
